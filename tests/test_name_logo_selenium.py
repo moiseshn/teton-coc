@@ -3,11 +3,14 @@ Make sure you have the dependencies installed:
 python -m pip install selenium pytest
 """
 import pytest
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+import importlib
+
+pytest.importorskip("selenium", reason="Install selenium to run browser tests")
+webdriver = importlib.import_module("selenium.webdriver")
+By = importlib.import_module("selenium.webdriver.common.by").By
+Options = importlib.import_module("selenium.webdriver.chrome.options").Options
+WebDriverWait = importlib.import_module("selenium.webdriver.support.ui").WebDriverWait
+EC = importlib.import_module("selenium.webdriver.support.expected_conditions")
 
 BASE_URL = "http://127.0.0.1:5500/web"
 
