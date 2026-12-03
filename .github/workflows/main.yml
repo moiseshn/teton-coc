@@ -111,8 +111,19 @@ jobs:
         category: "/language:${{matrix.language}}"
     # Single deploy job since we're just deploying
 
-  deploy:
+  upload:
     needs: analyze
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4.1.2
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3.0.1
+        with:
+          path: 'web'
+
+  deploy:
+    needs: upload
     permissions:
       actions: read
       contents: read
@@ -123,17 +134,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4.1.2
       - name: Setup Pages
         uses: actions/configure-pages@v4.0.0
         with:
           enablement: true
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3.0.1
-        with:
-          # Upload only teton/1.6
-          path: 'web'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4.0.5
